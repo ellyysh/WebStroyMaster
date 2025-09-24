@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <title>Палитра Строй ДВ</title>
+  <meta name="description" content="Профессиональные строительные услуги в Хабаровске: производство краски, бетонные работы, устройство парковок, резиновые покрытия. Качество и гарантия.">
+    <meta name="keywords" content="Хабаровск, строительные услуги, покраска, водоэмульсионная краска, колеровка краски, окраска фасадов, окраска помещений, окраска металлоконструкций, окраска резервуаров, разметка парковок, лежачие полицейские, парковки для инвалидов, бетонные работы, ремонт полов, наливные полы, полимерные полы, разметка парковочных мест, демпферы угловые, навигация паркинга, резиновые покрытия, бесшовные покрытия, детские площадки">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <meta name="format-detection" content="telephone=no">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+
+</head>
+<body>
+  <header>
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Логотип">
+    <div class="contacts">
+      <div class="application-container">
+        <button class="application-button">ОСТАВИТЬ ЗАЯВКУ</button>
+    </div>
+      <div>+7(924)935‒77‒75</div>
+      <div>p.stroidv@yandex.ru</div>
+      <button class="whatsapp-btn" onclick="window.open('https://wa.me/79249357775', '_blank')">💬 WhatsApp</button>
+    </div>
+  </header>
+<main>
+  <div class="nav-categories">
+    <a href="#paint">Краска</a>
+    <a href="#concrete">Бетонные работы</a>
+    <a href="#parking">Парковки и разметка</a>
+    <a href="#rubber">Покрытия</a>
+  </div>
+  <section class="services">
+    <h1>ПалитраCтройДВ — цвет, которому можно доверять.</h1>
+  </section>
+  <section class="video-section">
+    <video id="brandVideo">
+      <source src="{{ url_for('static', filename='img/video.mp4') }}" type="video/mp4">
+    </video>
+    <div class="video-overlay">
+      <button id="playPauseBtn" class="play-btn">▶</button>
+    </div>
+  </section>
+  
+  <section class="counter-block">
+    <h2>Продано кг краски:</h2>
+    <div id="counter">7846</div>
+  </section>
+
+  <section class="slider">
+    <div class="slides">
+      <img src="{{ url_for('static', filename='img/slide1.jpg') }}" alt="Слайд 1">
+      <img src="{{ url_for('static', filename='img/slide2.png') }}" alt="Слайд 2">
+      <img src="{{ url_for('static', filename='img/slide3.png') }}" alt="Слайд 3">
+    </div>
+  </section>
+
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="application-modal">
+        <button class="close-button">&times;</button>
+        
+        <div class="form-content">
+            <h2 class="modal-title">Оставьте заявку и мы с вами свяжемся</h2>
+            
+            <form class="application-form" id="applicationForm">
+                <div class="form-group">
+                    <label class="form-label">Имя:</label>
+                    <input type="text" name="name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Телефон:</label>
+                    <input type="tel" name="phone" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email:</label>
+                    <input type="email" name="email" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Сообщение:</label>
+                    <textarea name="message" class="form-input form-textarea"></textarea>
+                </div>
+                <button type="submit" class="submit-button">Отправить</button>
+            </form>
+            
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loader"></div>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✓</div>
+                <h3 class="success-title">Спасибо, ваша заявка отправлена!</h3>
+                <p class="success-text">Мы свяжемся с вами в ближайшее время!</p>
+                <button class="submit-button" id="closeSuccessButton">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+  <section class="services">
+    <h1>НАШИ УСЛУГИ</h1>
+
+    <div class="category" id="paint">
+      <h2>Краска</h2>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint1.jpeg') }}"><h3>Производство водоэмульсионной краски </h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint2.jpeg') }}"><h3>Колеровка краски</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint3.jpg') }}"><h3>Окрасочные работы (фасады, внутренние помещения, металлоконструкции, резервуары)</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint4.jpeg') }}"><h3>Разметка парковок</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint5.jpeg') }}"><h3>Монтаж лежачих полицейских</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint6.jpeg') }}"><h3>Оформление парковочных мест для инвалидов</h3></div>
+    </div>
+
+    <div class="category" id="concrete">
+      <h2>Бетонные работы</h2>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/concrete1.jpeg') }}"><h3>Ремонт полов</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/concrete2.jpeg') }}"><h3>Исправление дефектов новых залитых полов</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/concrete3.jpeg') }}"><h3>Устройство наливных полимерных полов</h3></div>
+    </div>
+
+    <div class="category" id="parking">
+      <h2>Парковки и разметка</h2>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/parking1.jpeg') }}"><h3>Разметка парковочных мест (полоса 100 мм)</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint6.jpeg') }}"><h3>Оформление парковочных мест для инвалидов</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/parking3.jpeg') }}"><h3>Монтаж угловых демпферов</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/paint5.jpeg') }}"><h3>Монтаж ИДН (лежачий полицейский)</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/parking5.jpeg') }}"><h3>Устройство навигации в паркинге по полам и стенам</h3></div>
+    </div>
+
+    <div class="category" id="rubber">
+      <h2>Покрытия</h2>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/concrete3.jpeg') }}"><h3>Устройство наливных полимерных полов</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/concrete1.jpeg') }}"><h3>Ремонт старых бетонных полов</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/concrete2.jpeg') }}"><h3>Исправление дефектов на свежезалитых бетонных полах</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/rubber4.jpeg') }}"><h3>Устройство бесшовных резиновых покрытий</h3></div>
+      <div class="card-long"><img src="{{ url_for('static', filename='img/rubber5.jpeg') }}"><h3>Устройство бесшовных резиновых покрытий для детских площадок</h3></div>
+    </div>
+  </section>
+  <iframe id="map_727261000" frameborder="0" width="100%" height="600px" src="https://makemap.2gis.ru/widget?data=eJw1kFFvgjAUhf9L9yhxFy0WSHwwJQO1M9Ys2dzig6Edq0NKStWp8b-vyNbHe875eu-5Im2ENFKkUu-lNUo2KP64InuuJYrRk9zag5HIQ7XRtTT2rl9RrkttnP4Ag9D_HDjdKlu2CZg98mZBCbDdqrDpBFjCtUgprBN-tDSA2Qv_LsZjFxGyyY2qrdKVCy6zSQ_mS3444wLmWQdZs5WK6AgY4Y2lJyZoDeyN20UL3vGjoKdpsgZgk-MzN7yKaA-YWRULeoJ15j5MM2DDluFPF90yjXCelns5HfMEt4tcppWQPyj24f_dPFR0hZzbc__aWGpVWefPtStNVVt7L8sfBn3ABEfEw2E/GAD2ycYBlEAxIfi28dB-Wy91o7pLr6jcWhR3XhLgICBBNCTYQ2Urd7hwBP5oQIY4CkO3oNZ7pwSO6irTZfn6JWX5fp9ac5C3X/BEitU" sandbox="allow-modals allow-forms allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation"></iframe>
+ 
+</main>
+  <footer>
+    <div class="footer-left">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Логотип">
+
+    
+      <p>680042, г. Хабаровск, <br>
+        ул. Салтыкова-Щедрина 64a/1</p>
+      <p>+7(924)935‒77‒75</p>
+      <p>p.stroidv@yandex.ru</p>
+      
+    </div>
+    
+    <div class="footer-right">
+       
+        <a href="#paint">Краска</a>
+    <a href="#concrete">Бетонные работы</a>
+    <a href="#parking">Парковки и разметка</a>
+    <a href="#rubber">Покрытия</a>
+    <button class="whatsapp-btn1" onclick="window.open('https://wa.me/79249357775', '_blank')">💬 WhatsApp</button>
+    </div>
+   
+  </footer>
+  <div class="footer-bottom">
+    <p>© ИП Анучкина Н.В. 2025 Все права защищены</p>
+    <p>Разработано: @ellyysh</p>
+  </div>
+  
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>
